@@ -1,0 +1,68 @@
+# spam-remover rules — one pattern per line.
+#
+# No '*'  -> exact subject match (case-insensitive)
+# 'word*' -> subject starts with "word"
+# '*word' -> subject ends with "word"
+# '*' anywhere works: *foo*bar*
+# "From:" ... to do sender rules
+# Blank lines and lines starting with '#' are ignored.
+
+# Subject rules
+*free money*
+*casino*
+*Free Spins*
+*mahdollisuus voittaa*
+*You may qualify for window funding*
+*Lidl-lahjakortin*
+*other players are winning*
+# From: "<name> <email>" rules. Must start with from: prefix
+From: *Dice Palace*
+From: *Welcome Bonus*
+From: *Gold Selling Pack*
+From: *MEDVi Weight*
+From: *Top Winning*
+From: *CrazyTower*
+From: *Aino iBetilt*
+From: *Boost your win*
+From: *Gold Bonus*
+From: *Lucky Mister*
+From: *FoxyFlush*
+From: *Aladdin*
+From: *@winterloft.website*
+From: *Bets Rewards*
+From: *Men’s Health*
+From: *National disrepair*
+From: *Gold selling*
+From: *SodaPeak*
+From: *FreeSpins*
+From: *Frumzi*
+From: *Shutterly Fabulous*
+From: *DUDE SPIN*
+From: *SpinPlatinum*
+From: *sendpulsepro*
+From: *Online-pelit*
+From: *FatPirate*
+From: *Spin-Realz*
+From: *Male Wellness*
+From: *@ideassewkniti*
+From: *Ear Ringing*
+From: *Cheech & Chong*
+From: *Weight loss*
+From: * via *
+From: *Boulais Wetklow*
+From: *Casino*
+From: *Payout verification*
+From: *FinanceBuzz*
+From: *kisatverkossa.nl*
+From: *Neonstakes*
+From: *capsules*
+From: *Kasino*
+From: *Lizaro*
+From: *Free spins*
+From: *Dragonia*
+From: *Dragon Jacks*
+From: *ePayments Online-TM*
+From: *Wintino*
+From: *Arthorol.fi*
+From: *KingOpinion.fi*
+From: *Savanna Wins*
