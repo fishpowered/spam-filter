@@ -77,6 +77,7 @@ obvious display name (e.g. `Lisa via Whats App`).
    - Microsoft Graph → Delegated permissions → User.Read
 4. Copy the **Application (client) ID** from the *Overview* page into the 
    accounts.conf
+5. Follow Outlook token auth step
 
 No client secret is needed — the device-code flow uses a public client.
 
@@ -96,7 +97,7 @@ client_id = 04xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 Then `chmod 600 accounts.conf`. The `type` line is optional (`graph` if a
 `client_id` is present, otherwise `imap`).
 
-### 5. Outlook token (one-time, interactive)
+### 5. Outlook token auth (one-time, interactive)
 
 ```sh
 python3 spam_remover.py --auth outlook
@@ -115,11 +116,14 @@ repeat this step (personal-account refresh tokens have a finite lifetime).
 # Dry run (default): prints what would be deleted, changes nothing
 python3 spam_remover.py --rules rules.txt
 
-# One account only
+# Gmail only
 python3 spam_remover.py --account gmail
 
-# For real
-python3 spam_remover.py --execute --rules rules.txt
+# Outlook only
+python3 spam_remover.py --account outlook
+
+# DELETE EMAILS FOR REAL USING --execute
+python3 spam_remover.py --execute
 
 # Append to a log file
 python3 spam_remover.py --execute --log spam.log
