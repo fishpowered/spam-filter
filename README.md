@@ -1,13 +1,25 @@
-# spam-remover
+# spam-filter
 
-A cron-runnable tool that connects to Gmail and Outlook personal accounts,
-scans each provider's **Spam/Junk folder** (where the provider already
-flagged spam), and permanently deletes messages whose subject matches a rule
-in `rules.txt`.
+If you've had a Gmail or Hotmail/Outlook account for many years, chances are 
+the address has been leaked online many times and now receives a tremendous
+amount of spam. Both services are good at identifying spam but they can also
+flag legitimate emails which subsequently get buried in the spam folder. 
 
-It never touches INBOX or moves anything — it can only ever delete mail that
-the provider itself has already classified as spam. Python 3, **stdlib only**
-(no pip installs).
+Neither service provices effective tools for deleting spam automatically so 
+this tool is built with that in mind. It runs only inside your junk/spam folder 
+and will delete emails according to your defined rules on the sender name, sender 
+email, and subject.
+
+The tool is command-line only and runs in preview mode by default so you can
+preview what will be deleted before adding the " --execute" param and running
+it for real.
+
+## Requirements/Dependencies
+
+1. Requires Python 3, **stdlib only** (no pip installs).
+2. To connect to Outlook you will need a Microsoft Azure account.
+   They have a "free" tier, but you should read the terms carefully. More details 
+   below.
 
 ## How it works
 
@@ -55,12 +67,16 @@ obvious display name (e.g. `Lisa via Whats App`).
 
 ### 3. Outlook account (one-time)
 
-1. Register a free app: https://portal.azure.com → **Microsoft Entra ID** →
+1. Register a "free" app: https://portal.azure.com → **Microsoft Entra ID** →
    **App registrations** → *New registration*. Any name; supported account
    types: **"Personal Microsoft accounts only"** (or "and any …").
 2. On the app's **Authentication** page, enable **Allow public client flows**
    (Settings → Advanced → Public client flows → Yes). Save.
-3. Copy the **Application (client) ID** from the *Overview* page.
+3. Under API permissions, make sure you have:
+   - Microsoft Graph → Delegated permissions → Mail.ReadWrite
+   - Microsoft Graph → Delegated permissions → User.Read
+4. Copy the **Application (client) ID** from the *Overview* page into the 
+   accounts.conf
 
 No client secret is needed — the device-code flow uses a public client.
 
